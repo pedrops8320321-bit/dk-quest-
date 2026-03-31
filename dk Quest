@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>dk Quest</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      margin-top: 100px;
+    }
+
+    h1 {
+      margin-bottom: 40px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin: 10px;
+      cursor: pointer;
+    }
+
+    #nao {
+      position: absolute;
+    }
+  </style>
+</head>
+<body>
+
+<h1>dk Quest</h1>
+
+<div id="login">
+  <h2>Digite a senha</h2>
+  <input type="password" id="senha">
+  <br><br>
+  <button onclick="entrar()">Entrar</button>
+</div>
+
+<div id="pergunta" style="display:none;">
+  <h2>cê me ama?</h2>
+  <button onclick="respostaSim()">Sim</button>
+  <button id="nao" onclick="respostaNao()">Não</button>
+</div>
+
+<div id="sim" style="display:none;">
+  <h2>eu tbm te amooo muitooo ❤️</h2>
+</div>
+
+<div id="naoTela" style="display:none;">
+  <h2>a n esperava essa resposta 😐</h2>
+</div>
+
+<script>
+  let fugas = 5;
+
+  function entrar() {
+    let senha = document.getElementById("senha").value.toLowerCase();
+
+    if (senha === "dk te ama") {
+      document.getElementById("login").style.display = "none";
+      document.getElementById("pergunta").style.display = "block";
+    } else {
+      alert("Senha incorreta");
+    }
+  }
+
+  const botaoNao = document.getElementById("nao");
+
+  botaoNao.addEventListener("mouseover", () => {
+    if (fugas > 0) {
+      let x = Math.random() * window.innerWidth;
+      let y = Math.random() * window.innerHeight;
+
+      botaoNao.style.left = x + "px";
+      botaoNao.style.top = y + "px";
+
+      fugas--;
+    }
+  });
+
+  function respostaSim() {
+    document.getElementById("pergunta").style.display = "none";
+    document.getElementById("sim").style.display = "block";
+  }
+
+  function respostaNao() {
+    document.getElementById("pergunta").style.display = "none";
+    document.getElementById("naoTela").style.display = "block";
+  }
+</script>
+
+</body>
+</html>
